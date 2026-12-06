@@ -2,6 +2,7 @@ import router from '@adonisjs/core/services/router'
 
 import { controllers } from '#generated/controllers'
 import { middleware } from '#start/kernel'
+import { apiKeyThrottle } from '#start/limiter'
 
 router
   .group(() => {
@@ -27,6 +28,7 @@ router
   .get('players/:username', [controllers.unique.Player, 'show'])
   .as('players')
   .middleware(middleware.apiKey({ scope: 'players.show' }))
+  .use(apiKeyThrottle)
 
 router
   .group(() => {

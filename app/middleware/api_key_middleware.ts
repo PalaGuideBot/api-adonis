@@ -5,7 +5,6 @@ import type { NextFn } from '@adonisjs/core/types/http'
 
 import { API_KEY_PREFIX, type ApiKeyScope } from '#apikey/contents/scopes'
 import { ApiKeyRepository } from '#apikey/repositories/api_key_repository'
-import { rateLimiter } from '#apikey/services/rate_limiter'
 import { findSecretKeyByValue } from '#core/services/secret'
 import ForbiddenException from '#exceptions/forbidden_exception'
 import UnauthorizedException from '#exceptions/unauthorized_exception'
@@ -15,7 +14,8 @@ const BEARER_PREFIX = 'Bearer '
 /**
  * Allows a route to be called either with an internal key (secrets/keys.json,
  * unlimited) or with an approved public API key that has the given scope.
- * Public keys are rate limited per key.
+ * Public keys are rate limited by the `apiKeyThrottle` middleware (start/limiter.ts),
+ * which must be added after this one.
  *
  * The key can be sent as `Authorization: Bearer <key>` or `X-API-Key: <key>`.
  */
@@ -49,24 +49,13 @@ export default class ApiKeyMiddleware {
       throw new ForbiddenException()
     }
 
-    const limit = rateLimiter.hit(apiKey.id, apiKey.rateLimit.max, apiKey.rateLimit.window)
+    ctx.apiKey = { id: apiKey.id, name: apiKey.name, rateLimit: apiKey.rateLimit }
 
-    ctx.response.header('X-RateLimit-Limit', limit.limit)
-    ctx.response.header('X-RateLimit-Remaining', limit.remaining)
-    ctx.response.header('X-RateLimit-Reset', limit.resetAt)
+    await next()
 
-    if (!limit.allowed) {
-      ctx.response.header('Retry-After', limit.retryAfter)
-      return ctx.response.tooManyRequests({
-        message: `Rate limit exceeded. Retry in ${limit.retryAfter}s`,
-      })
-    }
-
-    ctx.apiKey = { id: apiKey.id, name: apiKey.name }
+    // Counted after next(): requests rejected by the throttle are not counted
     const usage = await app.container.make('apikey.usage')
     usage.collect(apiKey.id)
-
-    return next()
   }
 
   static extractToken(ctx: HttpContext) {
@@ -86,6 +75,7 @@ declare module '@adonisjs/core/http' {
     apiKey?: {
       id: string
       name: string
+      rateLimit: { max: number; window: number }
     }
   }
 }
