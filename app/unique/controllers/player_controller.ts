@@ -35,7 +35,7 @@ export default class PlayerController {
     return response.ok(players)
   }
 
-  async show({ response, request, params }: HttpContext) {
+  async show({ response, request, params, apiKey }: HttpContext) {
     /* let uuid: string
     try {
       uuid = await this.mojangService.getUUIDByUsername(params.username)
@@ -55,8 +55,10 @@ export default class PlayerController {
         return response.notFound({ message: 'Player not found' })
       }
     }
-
-    await this.playerRepository.incrementViews({ uuid: player.uuid })
+    
+    if (!apiKey) {
+      await this.playerRepository.incrementViews({ uuid: player.uuid })
+    }
 
     let flags: NonNullable<Awaited<ReturnType<typeof this.userRepository.findById>>>['roles'] = []
 

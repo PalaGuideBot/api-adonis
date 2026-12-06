@@ -1,3 +1,4 @@
+import ApiKey from '#models/api/api_key'
 import Bot from '#models/api/bot'
 import Duplicate from '#models/paladium/duplicate'
 import EndpointAndKey from '#models/api/endpoint_and_key'
@@ -47,6 +48,7 @@ export const db = {
   leaderboardJobAlchemist: LeaderboardJobAlchemist,
   paladiumStatus: PaladiumStatus,
   endpointAndKey: EndpointAndKey,
+  apiKey: ApiKey,
   minecraftLink: MinecraftLink,
   bot: Bot,
   role: Role,

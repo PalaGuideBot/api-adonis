@@ -1,3 +1,4 @@
+import '#start/routes/api_key'
 import '#start/routes/bot'
 import '#start/routes/docs'
 import '#start/routes/event'

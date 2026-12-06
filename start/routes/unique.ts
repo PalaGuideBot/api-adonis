@@ -2,6 +2,7 @@ import router from '@adonisjs/core/services/router'
 
 import { controllers } from '#generated/controllers'
 import { middleware } from '#start/kernel'
+import { apiKeyThrottle } from '#start/limiter'
 
 router
   .group(() => {
@@ -10,7 +11,6 @@ router
     router
       .post(':uuid/views', [controllers.unique.Player, 'incrementViews'])
       .as('players.views.increment')
-    router.get(':username', [controllers.unique.Player, 'show']).as('players')
     router.post(':username', [controllers.unique.Player, 'create'])
     router.get(':username/clicker', [controllers.unique.Player, 'clicker']).as('players.clicker')
     router.get(':username/flags', [controllers.unique.Player, 'flags']).as('players.flags')
@@ -20,6 +20,15 @@ router
   })
   .prefix('players')
   .middleware(middleware.auth())
+
+/**
+ * Public endpoints: internal keys or approved public API keys (rate limited)
+ */
+router
+  .get('players/:username', [controllers.unique.Player, 'show'])
+  .as('players')
+  .middleware(middleware.apiKey({ scope: 'players.show' }))
+  .use(apiKeyThrottle)
 
 router
   .group(() => {

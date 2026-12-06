@@ -29,4 +29,6 @@ export default await Env.create(new URL('../', import.meta.url), {
   MOJANG_API_URL: Env.schema.string(),
 
   DISCORD_API_TOKEN: Env.schema.string(),
+
+  LIMITER_STORE: Env.schema.enum.optional(['memory'] as const),
 })

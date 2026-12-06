@@ -35,6 +35,10 @@ class InterceptEndpointListener {
       apiKey = findSecretKeyByValue(apiKey)
     } catch (error: unknown) {}
 
+    if (!apiKey && ctx.apiKey) {
+      apiKey = `public:${ctx.apiKey.name}`
+    }
+
     if (apiKey) {
       manager.collectKey(apiKey, ctx.request.ip())
     }
