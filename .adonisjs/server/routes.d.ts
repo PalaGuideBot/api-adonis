@@ -4,6 +4,16 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
+    'api_keys.index': { paramsTuple?: []; params?: {} }
+    'api_keys.scopes': { paramsTuple?: []; params?: {} }
+    'api_keys.create': { paramsTuple?: []; params?: {} }
+    'api_keys.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.approve': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.regenerate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'commands.update': { paramsTuple?: []; params?: {} }
     'guilds.update': { paramsTuple?: []; params?: {} }
     'users.update': { paramsTuple?: []; params?: {} }
@@ -41,13 +51,13 @@ export type ScannedRoutes = {
     'players.index': { paramsTuple?: []; params?: {} }
     'players.search': { paramsTuple?: []; params?: {} }
     'players.views.increment': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
-    'players': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'player.create': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.clicker': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.flags': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.jobs': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.wrapped': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.views': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
+    'players': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'factions': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'faction.create': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'usage.statistics': { paramsTuple?: []; params?: {} }
@@ -73,27 +83,10 @@ export type ScannedRoutes = {
     'utils.craft.craft': { paramsTuple: [ParamValue,ParamValue]; params: {'item': ParamValue,'amount': ParamValue} }
     'utils.craft.items': { paramsTuple?: []; params?: {} }
   }
-  POST: {
-    'commands.update': { paramsTuple?: []; params?: {} }
-    'guilds.update': { paramsTuple?: []; params?: {} }
-    'users.update': { paramsTuple?: []; params?: {} }
-    'link.generate': { paramsTuple?: []; params?: {} }
-    'link.verify': { paramsTuple?: []; params?: {} }
-    'giveaways.create': { paramsTuple?: []; params?: {} }
-    'giveaways.participate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'giveaways.leave': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'giveaways.draw': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'other.duplicates.create': { paramsTuple?: []; params?: {} }
-    'players.search': { paramsTuple?: []; params?: {} }
-    'players.views.increment': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
-    'player.create': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
-    'faction.create': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
-    'role.create': { paramsTuple?: []; params?: {} }
-    'user.create': { paramsTuple?: []; params?: {} }
-    'utils.jobs.calculate': { paramsTuple?: []; params?: {} }
-    'utils.pog.calculate': { paramsTuple?: []; params?: {} }
-  }
   GET: {
+    'api_keys.index': { paramsTuple?: []; params?: {} }
+    'api_keys.scopes': { paramsTuple?: []; params?: {} }
+    'api_keys.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'bot.statistics': { paramsTuple?: []; params?: {} }
     'events.faction.quest': { paramsTuple?: []; params?: {} }
     'events.faction.on-your-marks': { paramsTuple?: []; params?: {} }
@@ -115,12 +108,12 @@ export type ScannedRoutes = {
     'status.database': { paramsTuple?: []; params?: {} }
     'status.paladium': { paramsTuple?: []; params?: {} }
     'players.index': { paramsTuple?: []; params?: {} }
-    'players': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.clicker': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.flags': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.jobs': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.wrapped': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.views': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
+    'players': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'factions': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'usage.statistics': { paramsTuple?: []; params?: {} }
     'role.index': { paramsTuple?: []; params?: {} }
@@ -136,6 +129,9 @@ export type ScannedRoutes = {
     'utils.craft.items': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
+    'api_keys.index': { paramsTuple?: []; params?: {} }
+    'api_keys.scopes': { paramsTuple?: []; params?: {} }
+    'api_keys.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'bot.statistics': { paramsTuple?: []; params?: {} }
     'events.faction.quest': { paramsTuple?: []; params?: {} }
     'events.faction.on-your-marks': { paramsTuple?: []; params?: {} }
@@ -157,12 +153,12 @@ export type ScannedRoutes = {
     'status.database': { paramsTuple?: []; params?: {} }
     'status.paladium': { paramsTuple?: []; params?: {} }
     'players.index': { paramsTuple?: []; params?: {} }
-    'players': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.clicker': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.flags': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.jobs': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.wrapped': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'players.views': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
+    'players': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
     'factions': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'usage.statistics': { paramsTuple?: []; params?: {} }
     'role.index': { paramsTuple?: []; params?: {} }
@@ -177,19 +173,46 @@ export type ScannedRoutes = {
     'utils.craft.craft': { paramsTuple: [ParamValue,ParamValue]; params: {'item': ParamValue,'amount': ParamValue} }
     'utils.craft.items': { paramsTuple?: []; params?: {} }
   }
+  POST: {
+    'api_keys.create': { paramsTuple?: []; params?: {} }
+    'api_keys.approve': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.revoke': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'api_keys.regenerate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'commands.update': { paramsTuple?: []; params?: {} }
+    'guilds.update': { paramsTuple?: []; params?: {} }
+    'users.update': { paramsTuple?: []; params?: {} }
+    'link.generate': { paramsTuple?: []; params?: {} }
+    'link.verify': { paramsTuple?: []; params?: {} }
+    'giveaways.create': { paramsTuple?: []; params?: {} }
+    'giveaways.participate': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'giveaways.leave': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'giveaways.draw': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'other.duplicates.create': { paramsTuple?: []; params?: {} }
+    'players.search': { paramsTuple?: []; params?: {} }
+    'players.views.increment': { paramsTuple: [ParamValue]; params: {'uuid': ParamValue} }
+    'player.create': { paramsTuple: [ParamValue]; params: {'username': ParamValue} }
+    'faction.create': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'role.create': { paramsTuple?: []; params?: {} }
+    'user.create': { paramsTuple?: []; params?: {} }
+    'utils.jobs.calculate': { paramsTuple?: []; params?: {} }
+    'utils.pog.calculate': { paramsTuple?: []; params?: {} }
+  }
+  PUT: {
+    'api_keys.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'giveaways.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'role.update': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'user.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'user.add_roles': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
   DELETE: {
+    'api_keys.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'link.discord.remove': { paramsTuple: [ParamValue]; params: {'discordId': ParamValue} }
     'link.minecraft.remove': { paramsTuple: [ParamValue]; params: {'minecraftUUID': ParamValue} }
     'giveaways.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'role.delete': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'user.delete': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.remove_roles': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-  }
-  PUT: {
-    'giveaways.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'role.update': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
-    'user.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'user.add_roles': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

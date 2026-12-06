@@ -16,6 +16,13 @@ const docs: any = {
         scheme: 'bearer',
         bearerFormat: 'JWT',
       },
+      apiKeyHeader: {
+        type: 'apiKey',
+        in: 'header',
+        name: 'X-API-Key',
+        description:
+          'Public API key (pgb_...). Can also be sent as "Authorization: Bearer pgb_..."',
+      },
     },
   },
   security: [{ bearerAuth: [] }],
@@ -419,6 +426,9 @@ addPath('get', '/players', {
 addPath('get', '/players/{username}', {
   tags: ['players'],
   summary: 'Get player',
+  description:
+    'Public endpoint: accessible with a public API key (scope "players.show"). Rate limited per key, see X-RateLimit-* headers.',
+  security: [{ bearerAuth: [] }, { apiKeyHeader: [] }],
   parameters: [
     { name: 'username', in: 'path', required: true, schema: { type: 'string' } },
     { name: 'from', in: 'query', schema: { type: 'string', format: 'date' } },
@@ -428,6 +438,8 @@ addPath('get', '/players/{username}', {
     200: { description: 'OK' },
     404: { description: 'Not found' },
     401: { description: 'Unauthorized' },
+    403: { description: 'API key not allowed on this endpoint' },
+    429: { description: 'Rate limit exceeded (see Retry-After header)' },
   },
 })
 addPath('post', '/players/{username}', {

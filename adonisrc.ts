@@ -42,6 +42,10 @@ export default defineConfig({
       file: () => import('#usage/providers/endpoint_provider'),
       environment: ['web'],
     },
+    {
+      file: () => import('#apikey/providers/api_key_usage_provider'),
+      environment: ['web'],
+    },
   ],
 
   /*

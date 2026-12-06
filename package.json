@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit"
   },
   "imports": {
+    "#apikey/*": "./app/apikey/*.js",
     "#bot/*": "./app/bot/*.js",
     "#cache/*": "./app/cache/*.js",
     "#core/*": "./app/core/*.js",

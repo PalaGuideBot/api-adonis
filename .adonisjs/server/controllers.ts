@@ -4,6 +4,9 @@
  */
 
 export const controllers = {
+  apikey: {
+    ApiKey: () => import('#app/apikey/controllers/api_key_controller'),
+  },
   bot: {
     Commands: () => import('#app/bot/controllers/commands_controller'),
     Guilds: () => import('#app/bot/controllers/guilds_controller'),
